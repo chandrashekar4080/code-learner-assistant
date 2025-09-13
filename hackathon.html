@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Mentor & Playground</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+        @keyframes slide-up {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up { animation: slide-up 0.8s ease-out forwards; }
+        .gradient-hero { background: linear-gradient(135deg, #0f172a 0%, #1a2a47 100%); }
+        .gradient-accent { background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); }
+        .gradient-card { background: linear-gradient(145deg, #1f2937, #111827); }
+        .shadow-soft { box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+        .shadow-glow { box-shadow: 0 0 20px #3b82f6; }
+        .container-card {
+            background-color: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-200">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden gradient-hero">
+        <div class="relative container mx-auto px-4 py-32 text-center">
+            <div class="max-w-4xl mx-auto animate-slide-up">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">
+                    Your Coding Journey
+                    <span class="block gradient-accent bg-clip-text text-transparent">
+                        Starts Here
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Welcome to your personal coding mentor! Get a structured learning path, practical projects, and motivation tips inspired by CodeWithHarry's proven teaching methods.
+                </p>
+                <button class="bg-blue-600 text-white text-lg px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 shadow-lg hover:scale-105 transition-transform">
+                    Start Your Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Your Structured Learning Path</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Follow this proven roadmap inspired by CodeWithHarry's comprehensive curriculum
+                </p>
+            </div>
+            <div id="learning-path-container" class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Learning Path Cards will be generated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Beginner-Friendly Projects</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Apply your knowledge with these hands-on projects that build real-world skills
+                </p>
+            </div>
+            <div id="projects-container" class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Project Cards will be generated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Playground Section -->
+    <section class="py-20 gradient-hero">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Your Coding Playground</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Experiment with code, get instant analysis, and learn with AI assistance.
+                </p>
+            </div>
+            <div class="w-full max-w-5xl mx-auto container-card rounded-3xl shadow-2xl overflow-hidden">
+                <main class="p-8 grid md:grid-cols-2 gap-8">
+                    <div class="flex flex-col space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <label for="languageSelect" class="text-lg font-semibold text-gray-200">Language:</label>
+                            <select id="languageSelect" class="bg-gray-800 p-3 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <!-- Options will be generated here by JavaScript -->
+                            </select>
+                        </div>
+                        <textarea id="codeEditor" class="w-full h-64 p-6 rounded-xl bg-gray-900 text-gray-200 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300" placeholder="Type your JavaScript code..."></textarea>
+                        <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                            <button id="runButton" class="flex-1 bg-blue-600 text-white py-4 px-8 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all duration-300">
+                                Run Code & Analyze
+                            </button>
+                            <button id="learnButton" class="flex-1 bg-purple-600 text-white py-4 px-8 rounded-xl font-bold text-lg hover:bg-purple-700 transition-all duration-300">
+                                Learn with AI
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col space-y-6">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-200 mb-4">Output</h2>
+                            <div id="outputContainer" class="bg-gray-900 p-6 rounded-xl border-2 border-gray-700 h-40 overflow-y-auto font-mono text-sm">
+                                Output will be displayed here.
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-200 mb-4">Analysis & Suggestions</h2>
+                            <div id="analysisContainer" class="bg-gray-900 p-6 rounded-xl border-2 border-gray-700 h-40 overflow-y-auto">
+                                Your code analysis will appear here after you run it.
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Motivation Tips Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Stay Motivated & Consistent</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Success stories from CodeWithHarry's community prove these strategies work
+                </p>
+            </div>
+            <div id="tips-container" class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Motivation Tips Cards will be generated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-hero">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">Ready to Transform Your Future?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Join thousands of successful developers who started their journey with CodeWithHarry's proven methods
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-blue-600 text-white text-lg px-8 py-4 rounded-lg font-semibold hover:bg-blue-700">Explore Free Courses</button>
+                <button class="bg-transparent text-white text-lg px-8 py-4 rounded-lg font-semibold border border-white hover:bg-white hover:text-blue-600">Join Community</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Inline SVG for icons (converted from the React component)
+        const getIconSVG = (iconName) => {
+            switch (iconName) {
+                case 'Globe':
+                    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20"></path><path d="M2 12h20"></path></svg>';
+                case 'Code':
+                    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>';
+                case 'Trophy':
+                    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8M5.125 17.817a.625.625 0 0 1-.625-.625V5.125a.625.625 0 0 1 .625-.625h13.75a.625.625 0 0 1 .625.625v12.067a.625.625 0 0 1-.625.625"></path><path d="M16 11l-4-4-4 4"></path><path d="M8 12.5v7.5M16 12.5v7.5"></path><path d="M12 2a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3z"></path></svg>';
+                case 'Users':
+                    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
+                case 'CheckCircle':
+                    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-8.56"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+                case 'Lightbulb':
+                    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.5 1.5 3.5.8.8 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>';
+                default:
+                    return '';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const learningPathData = [
+                { phase: "Foundation", title: "HTML & CSS Basics", description: "Start with the building blocks of web development", skills: ["HTML Structure", "CSS Styling"], duration: "2-3 weeks", icon: "Globe" },
+                { phase: "Interactivity", title: "JavaScript Fundamentals", description: "Bring your websites to life with programming", skills: ["Variables & Functions", "DOM Manipulation"], duration: "4-6 weeks", icon: "Code" },
+                { phase: "Advanced", title: "Modern Web Development", description: "Learn frameworks and advanced concepts", skills: ["React/Vue", "APIs", "Git & GitHub"], duration: "8-12 weeks", icon: "Trophy" }
+            ];
+
+            const projectsData = [
+                { title: "Personal Portfolio", description: "Create a stunning portfolio website to showcase your skills and projects", skills: ["HTML", "CSS", "JavaScript"], difficulty: "Beginner" },
+                { title: "Todo List App", description: "Build an interactive task management application with local storage", skills: ["JavaScript", "DOM", "Local Storage"], difficulty: "Intermediate" },
+                { title: "Weather Dashboard", description: "Fetch and display weather data using APIs and create a responsive interface", skills: ["APIs", "JavaScript", "CSS Grid"], difficulty: "Intermediate" }
+            ];
+
+            const motivationTipsData = [
+                { icon: "Users", title: "Join the Community", description: "Connect with fellow learners in the CodeWithHarry community. Share your progress, ask questions, and learn from others' experiences." },
+                { icon: "CheckCircle", title: "Set Small Goals", description: "Break down your learning into daily tasks. Complete one tutorial or build one small feature each day to maintain momentum." },
+                { icon: "Lightbulb", title: "Practice Daily", description: "Consistency beats intensity. Spend at least 30 minutes coding every day, even if it's just reviewing concepts or fixing small bugs." }
+            ];
+
+            const programmingLanguages = [
+                "C", "C++", "C#", "Dart", "Go", "Haskell", "HTML", "Java", "JavaScript", "Kotlin", "Lisp",
+                "Lua", "MATLAB", "Perl", "PHP", "Python", "R", "Ruby", "Rust", "Scala", "Swift", "TypeScript",
+                "Visual Basic"
+            ];
+            
+            // Generate Learning Path Cards
+            const learningPathContainer = document.getElementById('learning-path-container');
+            learningPathData.forEach((phase, index) => {
+                const skillsHtml = phase.skills.map(skill => `
+                    <div class="flex items-center gap-2">
+                        <div class="h-4 w-4 text-green-400">` + getIconSVG('CheckCircle') + `</div>
+                        <span class="text-sm text-gray-300">${skill}</span>
+                    </div>
+                `).join('');
+                learningPathContainer.innerHTML += `
+                    <div class="rounded-xl shadow-lg p-6 gradient-card shadow-soft border-0 hover:shadow-glow transition-all duration-300 animate-slide-up" style="animation-delay: ${index * 0.2}s">
+                        <div class="mb-4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="p-2 gradient-accent rounded-lg text-white">${getIconSVG(phase.icon)}</div>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-white rounded-full">${phase.phase}</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">${phase.title}</h3>
+                            <p class="text-gray-400 mt-2">${phase.description}</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="space-y-3">
+                                <div class="text-sm text-gray-500">Duration: ${phase.duration}</div>
+                                <div class="space-y-2">${skillsHtml}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Generate Projects Cards
+            const projectsContainer = document.getElementById('projects-container');
+            projectsData.forEach(project => {
+                const skillsHtml = project.skills.map(skill => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-600 text-gray-200 text-xs hover:bg-gray-500">${skill}</span>`).join('');
+                projectsContainer.innerHTML += `
+                    <div class="rounded-xl shadow-lg p-6 gradient-card shadow-soft border-0 hover:shadow-glow transition-all duration-300 group">
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-white text-xs rounded-full">${project.difficulty}</span>
+                            </div>
+                            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors">${project.title}</h3>
+                            <p class="text-gray-400 mt-2">${project.description}</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex flex-wrap gap-2">${skillsHtml}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Generate Motivation Tips Cards
+            const tipsContainer = document.getElementById('tips-container');
+            motivationTipsData.forEach(tip => {
+                tipsContainer.innerHTML += `
+                    <div class="rounded-xl shadow-lg p-6 gradient-card shadow-soft border-0 text-center p-8 hover:shadow-glow transition-all duration-300">
+                        <div class="gradient-accent p-4 rounded-full w-fit mx-auto mb-6">
+                            <div class="h-8 w-8">${getIconSVG(tip.icon)}</div>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4 text-white">${tip.title}</h3>
+                        <p class="text-gray-400 leading-relaxed">${tip.description}</p>
+                    </div>
+                `;
+            });
+
+            // Populate the language select dropdown
+            const languageSelect = document.getElementById('languageSelect');
+            programmingLanguages.forEach(lang => {
+                const option = document.createElement('option');
+                option.value = lang.toLowerCase();
+                option.textContent = lang;
+                languageSelect.appendChild(option);
+            });
+
+            const codeEditor = document.getElementById('codeEditor');
+            const runButton = document.getElementById('runButton');
+            const learnButton = document.getElementById('learnButton');
+            const outputContainer = document.getElementById('outputContainer');
+            const analysisContainer = document.getElementById('analysisContainer');
+
+            // Set initial placeholder text based on default language
+            codeEditor.placeholder = `Type your ${languageSelect.value} code...`;
+
+            // Update placeholder when language changes
+            languageSelect.addEventListener('change', (event) => {
+                codeEditor.placeholder = `Type your ${event.target.value} code...`;
+            });
+
+            runButton.addEventListener('click', () => {
+                const code = codeEditor.value;
+                const language = languageSelect.value;
+                let hasErrors = false;
+                let suggestions = [];
+
+                outputContainer.innerHTML = '';
+                analysisContainer.innerHTML = '';
+
+                // Simulated Code Analysis based on Language
+                switch (language) {
+                    case 'javascript':
+                        if (code.includes('alert(')) {
+                            suggestions.push({ type: 'error', message: 'Avoid using `alert()` for debugging. Use `console.log()` instead.' });
+                            hasErrors = true;
+                        }
+                        const openBraces = (code.match(/{/g) || []).length;
+                        const closeBraces = (code.match(/}/g) || []).length;
+                        if (openBraces !== closeBraces) {
+                            suggestions.push({ type: 'error', message: `Mismatched braces. You have ${openBraces} open and ${closeBraces} closing braces.` });
+                            hasErrors = true;
+                        }
+                        break;
+                    case 'python':
+                        if (code.includes('def') && !code.includes(':')) {
+                            suggestions.push({ type: 'error', message: 'Function definitions in Python require a colon (`:`) at the end of the line.' });
+                            hasErrors = true;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+
+                if (hasErrors) {
+                    outputContainer.innerHTML = '<span class="text-red-400">Error: Your code contains syntax errors.</span>';
+                } else {
+                    outputContainer.innerHTML = '<span class="text-green-400">Code execution successful. (Simulated)</span>';
+                    if (suggestions.length === 0) {
+                        analysisContainer.innerHTML = '<p class="text-green-500">No major issues detected. Great job!</p>';
+                    }
+                }
+
+                if (suggestions.length > 0) {
+                    suggestions.forEach(s => {
+                        const messageClass = s.type === 'error' ? 'bg-red-200 text-red-800' : 'bg-yellow-100 text-yellow-800';
+                        analysisContainer.innerHTML += `
+                            <p class="my-2 p-3 rounded-lg ${messageClass}">
+                                ${s.message}
+                            </p>
+                        `;
+                    });
+                }
+            });
+
+            learnButton.addEventListener('click', () => {
+                const language = languageSelect.value;
+                analysisContainer.innerHTML = '<p class="text-blue-400">Thinking... Please wait.</p>';
+
+                const concepts = {
+                    'javascript': {
+                        title: 'Understanding Functions in JavaScript',
+                        explanation: 'A function is a block of code designed to perform a particular task. A function is executed when "something" invokes it. Functions allow you to reuse code without rewriting it.',
+                        example: 'function greet(name) {\n  return "Hello, " + name;\n}\n\nconsole.log(greet("world"));'
+                    },
+                    'python': {
+                        title: 'Understanding Variables in Python',
+                        explanation: 'Variables are used to store data values. A variable is created the moment you first assign a value to it.',
+                        example: 'x = 5\nname = "Alice"\nprint(x)\nprint(name)'
+                    },
+                    'java': {
+                        title: 'Understanding Classes in Java',
+                        explanation: 'In Java, a class is a blueprint for creating objects. An object is an instance of a class. The class defines a set of properties and behaviors that all objects of that class will have.',
+                        example: 'public class Car {\n  String color;\n  int year;\n\n  public void drive() {\n    System.out.println("The car is driving.");\n  }\n}'
+                    }
+                };
+
+                const selectedConcept = concepts[language] || {
+                    title: 'Concept not available',
+                    explanation: `I'm still learning about the concepts in this language. Please check back later for more content!`,
+                    example: ''
+                };
+
+                setTimeout(() => {
+                    analysisContainer.innerHTML = `
+                        <h3 class="text-xl font-semibold mb-2">${selectedConcept.title}</h3>
+                        <p class="text-gray-300 mb-4">${selectedConcept.explanation}</p>
+                        <h4 class="text-lg font-semibold mb-2">Example:</h4>
+                        <pre class="bg-gray-800 p-4 rounded-lg text-sm overflow-x-auto">${selectedConcept.example}</pre>
+                    `;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
